@@ -402,6 +402,17 @@ Patch362:	php-bug77185.patch
 # PLD-only: SplFileObject frees a borrowed file name after a bailout in a user wrapper
 Patch363:	php-spl-file-open-bailout.patch
 Patch364:	php-user-stream-filename-reset.patch
+Patch365:	php-cve-2026-150728.patch
+Patch366:	php-cve-2026-151070.patch
+Patch367:	php-cve-2026-150690.patch
+Patch368:	php-cve-2026-151055.patch
+Patch369:	php-cve-2026-151056.patch
+Patch370:	php-cve-2026-128988.patch
+Patch371:	php-cve-2024-8928.patch
+Patch372:	php-cve-2026-151112.patch
+Patch373:	php-cve-2026-151113.patch
+Patch374:	php-cve-2026-150630.patch
+Patch375:	php-gh25628.patch
 URL:		https://www.php.net/
 %{?with_interbase:%{!?with_interbase_inst:BuildRequires:	Firebird-devel >= 1.0.2.908-2}}
 %{?with_pspell:BuildRequires:	aspell-devel >= 2:0.50.0}
@@ -2387,6 +2398,17 @@ cp -p php.ini-production php.ini
 %patch -P362 -p1
 %patch -P363 -p1
 %patch -P364 -p1
+%patch -P365 -p1
+%patch -P366 -p1
+%patch -P367 -p1
+%patch -P368 -p1
+%patch -P369 -p1
+%patch -P370 -p1
+%patch -P371 -p1
+%patch -P372 -p1
+%patch -P373 -p1
+%patch -P374 -p1
+%patch -P375 -p1
 
 sed -E -i -e '1s,#!\s*/usr/bin/env\s+(.*),#!%{__bindir}\1,' \
       run-tests.php

@@ -150,7 +150,7 @@ Summary(ru.UTF-8):	PHP Версии 7 - язык препроцессирова�
 Summary(uk.UTF-8):	PHP Версії 7 - мова препроцесування HTML-файлів, виконувана на сервері
 Name:		%{orgname}%{php_suffix}
 Version:	7.4.33
-Release:	21
+Release:	22
 Epoch:		4
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
@@ -288,6 +288,20 @@ Patch302:	php-gh18953.patch
 # PLD-only: SplFileObject frees a borrowed file name after a bailout in a user wrapper
 Patch303:	php-spl-file-open-bailout.patch
 Patch304:	php-user-stream-filename-reset.patch
+# Patch305+: PHP 8.2.37 security fixes, backported
+Patch305:	php-cve-2026-150728.patch
+Patch306:	php-cve-2026-151055.patch
+Patch307:	php-cve-2026-151056.patch
+Patch308:	php-cve-2026-151070.patch
+Patch309:	php-cve-2026-150387.patch
+Patch310:	php-cve-2026-151083.patch
+Patch311:	php-cve-2026-151112.patch
+Patch312:	php-cve-2026-150690.patch
+Patch313:	php-cve-2026-128988.patch
+Patch314:	php-cve-2026-151113.patch
+Patch315:	php-cve-2026-150630.patch
+Patch316:	php-cve-2024-8928.patch
+Patch317:	php-gh25628.patch
 URL:		https://www.php.net/
 %{?with_pdo_firebird:%{!?with_interbase_inst:BuildRequires:	Firebird-devel >= 1.0.2.908-2}}
 %{?with_pspell:BuildRequires:	aspell-devel >= 2:0.50.0}
@@ -2081,6 +2095,19 @@ cp -p php.ini-production php.ini
 %patch -P302 -p1
 %patch -P303 -p1
 %patch -P304 -p1
+%patch -P305 -p1
+%patch -P306 -p1
+%patch -P307 -p1
+%patch -P308 -p1
+%patch -P309 -p1
+%patch -P310 -p1
+%patch -P311 -p1
+%patch -P312 -p1
+%patch -P313 -p1
+%patch -P314 -p1
+%patch -P315 -p1
+%patch -P316 -p1
+%patch -P317 -p1
 
 sed -E -i -e '1s,#!\s*/usr/bin/env\s+(.*),#!%{__bindir}\1,' \
       ext/ext_skel.php \

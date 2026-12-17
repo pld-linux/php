@@ -155,7 +155,7 @@ ERROR: You need to select at least one Apache SAPI to build shared modules.
 %undefine	with_filter
 %endif
 
-%define		rel	46
+%define		rel	47
 %define		orgname	php
 %define		ver_suffix 56
 %define		php_suffix %{!?with_default_php:%{ver_suffix}}
@@ -389,6 +389,19 @@ Patch448:	php-bug77185.patch
 # PLD-only: SplFileObject frees a borrowed file name after a bailout in a user wrapper
 Patch449:	php-spl-file-open-bailout.patch
 Patch450:	php-user-stream-filename-reset.patch
+Patch451:	php-cve-2026-150728.patch
+Patch452:	php-cve-2026-150387.patch
+Patch453:	php-cve-2026-151055.patch
+Patch454:	php-cve-2026-151056.patch
+Patch455:	php-cve-2026-151070.patch
+Patch456:	php-cve-2026-151083.patch
+Patch457:	php-cve-2026-151112.patch
+Patch458:	php-cve-2024-8928.patch
+Patch459:	php-cve-2026-128988.patch
+Patch460:	php-cve-2026-150690.patch
+Patch461:	php-cve-2026-151113.patch
+Patch462:	php-cve-2026-150630.patch
+Patch463:	php-gh25628.patch
 URL:		https://www.php.net/
 %{?with_interbase:%{!?with_interbase_inst:BuildRequires:	Firebird-devel >= 1.0.2.908-2}}
 %{?with_pspell:BuildRequires:	aspell-devel >= 2:0.50.0}
@@ -2452,6 +2465,19 @@ exit 1
 %patch -P448 -p1
 %patch -P449 -p1
 %patch -P450 -p1
+%patch -P451 -p1
+%patch -P452 -p1
+%patch -P453 -p1
+%patch -P454 -p1
+%patch -P455 -p1
+%patch -P456 -p1
+%patch -P457 -p1
+%patch -P458 -p1
+%patch -P459 -p1
+%patch -P460 -p1
+%patch -P461 -p1
+%patch -P462 -p1
+%patch -P463 -p1
 
 sed -E -i -e '1s,#!\s*/usr/bin/env\s+(.*),#!%{__bindir}\1,' \
       run-tests.php

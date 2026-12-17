@@ -1,0 +1,63 @@
+From 7d0baa8ae035620eee1b1f6187b3668cbfa3ac62 Mon Sep 17 00:00:00 2001
+From: Jakub Zelenka <bukka@php.net>
+Date: Thu Nov 19 18:32:40 2026 +0100
+Subject: [PATCH] ext/soap: fix DTD node being matched as an element
+
+The DTD node kept by the GHSA-4646-p932-gw34 fix is named after the
+DOCTYPE, so lookups for definitions, schema or Envelope could return it.
+Typemap to_xml() output with a DOCTYPE or PI before the root is now
+handled as well.
+
+Fixes GH-25628
+Closes GH-25605
+
+Co-authored-by: ndossche <7771979+ndossche@users.noreply.github.com>
+
+Follow-up to GHSA-4646-p932-gw34 (CVE-2026-129506): the kept xmlDtd node must not be treated as an xmlNode.
+Upstream: https://github.com/php/php-src/commit/7d0baa8ae035620eee1b1f6187b3668cbfa3ac62
+Backported to PHP 5.3.29.
+---
+diff --git a/ext/soap/php_encoding.c b/ext/soap/php_encoding.c
+index 4fd1667..6dae7d1 100644
+--- a/ext/soap/php_encoding.c
++++ b/ext/soap/php_encoding.c
+@@ -657,8 +657,12 @@ xmlNodePtr to_xml_user(encodeTypePtr type, zval *data, int style, xmlNodePtr par
+ 		}
+ 		if (Z_TYPE_P(return_value) == IS_STRING) {		
+ 			xmlDocPtr doc = soap_xmlParseMemory(Z_STRVAL_P(return_value), Z_STRLEN_P(return_value));
+-			if (doc && doc->children) {				
+-				ret = xmlDocCopyNode(doc->children, parent->doc, 1);
++			if (doc) {
++				/* Skip a DOCTYPE or processing instruction before the root. */
++				xmlNodePtr root = xmlDocGetRootElement(doc);
++				if (root) {
++					ret = xmlDocCopyNode(root, parent->doc, 1);
++				}
+ 			}
+ 			xmlFreeDoc(doc);
+ 		}
+diff --git a/ext/soap/php_xml.c b/ext/soap/php_xml.c
+index b12981c..30ee6eb 100644
+--- a/ext/soap/php_xml.c
++++ b/ext/soap/php_xml.c
+@@ -301,6 +301,10 @@ int attr_is_equal_ex(xmlAttrPtr node, char *name, char *ns)
+ 
+ int node_is_equal_ex(xmlNodePtr node, char *name, char *ns)
+ {
++	/* A DTD node can carry the same name but is not an xmlNode. */
++	if (node->type != XML_ELEMENT_NODE) {
++		return FALSE;
++	}
+ 	if (name == NULL || ((node->name) && strcmp((char*)node->name, name) == 0)) {
+ 		if (ns) {
+ 			xmlNsPtr nsPtr = node_find_ns(node);
+@@ -364,6 +368,9 @@ xmlNodePtr get_node_with_attribute_ex(xmlNodePtr node, char *name, char *name_ns
+ 			if (node==NULL) {
+ 				return NULL;
+ 			}
++		} else if (node->type != XML_ELEMENT_NODE) {
++			node = node->next;
++			continue;
+ 		}
+ 
+ 		attr = get_attribute_ex(node->properties, attribute, attr_ns);

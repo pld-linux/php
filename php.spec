@@ -143,7 +143,7 @@ ERROR: You need to select at least one Apache SAPI to build shared modules.
 %undefine	with_alternatives
 %endif
 
-%define		rel	76
+%define		rel	77
 %define		orgname	php
 %define		ver_suffix 53
 %define		php_suffix %{!?with_default_php:%{ver_suffix}}
@@ -288,6 +288,17 @@ Patch245:	php-bug77185.patch
 # PLD-only: SplFileObject frees a borrowed file name after a bailout in a user wrapper
 Patch246:	php-spl-file-open-bailout.patch
 Patch247:	php-user-stream-filename-reset.patch
+Patch248:	php-5.3.29-CVE-2026-150728.patch
+Patch249:	php-5.3.29-CVE-2026-150387.patch
+Patch250:	php-5.3.29-CVE-2026-151055.patch
+Patch251:	php-5.3.29-CVE-2026-151056.patch
+Patch252:	php-5.3.29-CVE-2026-151083.patch
+Patch253:	php-5.3.29-CVE-2026-151112.patch
+Patch254:	php-5.3.29-CVE-2024-8928.patch
+Patch255:	php-5.3.29-CVE-2026-128988.patch
+Patch256:	php-5.3.29-CVE-2026-151113.patch
+Patch257:	php-5.3.29-CVE-2026-150630.patch
+Patch258:	php-gh25628.patch
 URL:		https://www.php.net/
 %{?with_interbase:%{!?with_interbase_inst:BuildRequires:	Firebird-devel >= 1.0.2.908-2}}
 %{?with_pspell:BuildRequires:	aspell-devel >= 2:0.50.0}
@@ -2221,6 +2232,17 @@ gzip -dc %{SOURCE15} | tar xf - -C sapi/
 %patch -P245 -p1
 %patch -P246 -p1
 %patch -P247 -p1
+%patch -P248 -p1
+%patch -P249 -p1
+%patch -P250 -p1
+%patch -P251 -p1
+%patch -P252 -p1
+%patch -P253 -p1
+%patch -P254 -p1
+%patch -P255 -p1
+%patch -P256 -p1
+%patch -P257 -p1
+%patch -P258 -p1
 # the patches carry the regenerated scanners, keep make from rebuilding them
 touch ext/date/lib/parse_date.c ext/standard/var_unserializer.c Zend/zend_ini_parser.c
 

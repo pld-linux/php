@@ -250,6 +250,14 @@ Patch101:	CVE-2026-129481.patch
 # PLD-only: SplFileObject frees a borrowed file name after a bailout in a user wrapper
 Patch102:	php-spl-file-open-bailout.patch
 Patch103:	php-user-stream-filename-reset.patch
+Patch104:	CVE-2026-151055.patch
+Patch105:	CVE-2026-151056.patch
+Patch106:	CVE-2026-150728.patch
+Patch107:	CVE-2026-128988.patch
+Patch108:	CVE-2024-8928.patch
+Patch109:	CVE-2026-151113.patch
+Patch110:	CVE-2026-150630.patch
+Patch111:	php-gh25628.patch
 # CENTALT patches
 # Backport from 5.3.6
 Patch311:	php-5.3.6-bug-47435.patch
@@ -2039,6 +2047,14 @@ done
 %patch -P101 -p1
 %patch -P102 -p1
 %patch -P103 -p1
+%patch -P104 -p1
+%patch -P105 -p1
+%patch -P106 -p1
+%patch -P107 -p1
+%patch -P108 -p1
+%patch -P109 -p1
+%patch -P110 -p1
+%patch -P111 -p1
 
 # security-backports.patch changes only the .re scanner sources, and the
 # Makefiles have regeneration rules for just two of these four

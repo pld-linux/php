@@ -5,12 +5,12 @@ LSM profile or open_basedir. No-op with the default revalidate_path=0.
 
 --- php/ext/opcache/ZendAccelerator.c.orig
 +++ php/ext/opcache/ZendAccelerator.c
-@@ -2574,7 +2574,7 @@
+@@ -2751,7 +2751,7 @@
  			if (resolved_path) {
  				/* lookup by real path */
  				zend_accel_hash_entry *bucket = zend_accel_hash_find_entry(&ZCSG(hash), resolved_path);
 -				if (bucket) {
 +				if (bucket && !ZCG(accel_directives).revalidate_path) {
- 					zend_persistent_script *persistent_script = (zend_persistent_script *)bucket->data;
+ 					zend_persistent_script *persistent_script = zend_accel_hash_entry_data(bucket);
  					if (!persistent_script->corrupted) {
  						if (key) {

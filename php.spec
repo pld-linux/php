@@ -383,6 +383,18 @@ Patch334:	php-bug77185.patch
 # PLD-only: SplFileObject frees a borrowed file name after a bailout in a user wrapper
 Patch335:	php-spl-file-open-bailout.patch
 Patch336:	php-user-stream-filename-reset.patch
+# fixes from the php 8.2.37 security release
+Patch337:	php-cve-2026-150728.patch
+Patch338:	php-cve-2026-151070.patch
+Patch339:	php-cve-2026-150690.patch
+Patch340:	php-cve-2026-151055.patch
+Patch341:	php-cve-2026-151056.patch
+Patch342:	php-cve-2026-128988.patch
+Patch343:	php-cve-2024-8928.patch
+Patch344:	php-cve-2026-151112.patch
+Patch345:	php-cve-2026-151113.patch
+Patch346:	php-cve-2026-150630.patch
+Patch347:	php-gh25628.patch
 URL:		https://www.php.net/
 %{?with_interbase:%{!?with_interbase_inst:BuildRequires:	Firebird-devel >= 1.0.2.908-2}}
 %{?with_pspell:BuildRequires:	aspell-devel >= 2:0.50.0}
@@ -2358,6 +2370,17 @@ cp -p php.ini-production php.ini
 %patch -P334 -p1
 %patch -P335 -p1
 %patch -P336 -p1
+%patch -P337 -p1
+%patch -P338 -p1
+%patch -P339 -p1
+%patch -P340 -p1
+%patch -P341 -p1
+%patch -P342 -p1
+%patch -P343 -p1
+%patch -P344 -p1
+%patch -P345 -p1
+%patch -P346 -p1
+%patch -P347 -p1
 
 sed -E -i -e '1s,#!\s*/usr/bin/env\s+(.*),#!%{__bindir}\1,' \
       run-tests.php
